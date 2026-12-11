@@ -18,26 +18,26 @@ export interface ButtonProps {
 
 defineOptions({ name: "MinimlButton" });
 
-const props = withDefaults(defineProps<ButtonProps>(), {
-  variant: "secondary",
-  size: "md",
-  type: "button",
-  disabled: false,
-  loading: false,
-  loadingLabel: "Loading",
-  as: "button",
-});
+const {
+  variant = "secondary",
+  size = "md",
+  type = "button",
+  disabled = false,
+  loading = false,
+  loadingLabel = "Loading",
+  as = "button",
+} = defineProps<ButtonProps>();
 
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
 
-const isNativeButton = computed(() => props.as === "button");
-const isInert = computed(() => props.disabled || props.loading);
+const isNativeButton = computed(() => as === "button");
+const isInert = computed(() => disabled || loading);
 
 const classes = computed(() => [
   "mm-button",
-  `mm-button--${props.variant}`,
-  `mm-button--${props.size}`,
-  { "mm-button--loading": props.loading },
+  `mm-button--${variant}`,
+  `mm-button--${size}`,
+  { "mm-button--loading": loading },
 ]);
 
 // A native disabled button leaves the tab order. While loading we use
@@ -45,13 +45,13 @@ const classes = computed(() => [
 const stateAttrs = computed(() =>
   isNativeButton.value
     ? {
-        type: props.type,
-        disabled: props.disabled || undefined,
-        "aria-disabled": props.loading || undefined,
+        type,
+        disabled: disabled || undefined,
+        "aria-disabled": loading || undefined,
       }
     : {
         "aria-disabled": isInert.value || undefined,
-        tabindex: props.disabled ? -1 : undefined,
+        tabindex: disabled ? -1 : undefined,
       },
 );
 
@@ -179,7 +179,10 @@ function onClick(event: MouseEvent) {
   cursor: not-allowed;
 }
 
-:where(.mm-button:disabled, .mm-button[aria-disabled="true"]:not(.mm-button--loading)) {
+:where(
+  .mm-button:disabled,
+  .mm-button[aria-disabled="true"]:not(.mm-button--loading)
+) {
   opacity: 0.5;
 }
 

@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button` is shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button` and `Dialog` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -15,7 +15,9 @@ A minimal, zero-dependency Vue 3 component library built on the [Nord](https://w
 
 The full palette, theme roles and requirements are in [DESIGN_GUIDE.md](./DESIGN_GUIDE.md).
 
-## Example
+## Examples
+
+### Button
 
 ```vue
 <script setup lang="ts">
@@ -38,6 +40,38 @@ const saving = ref(false);
 
 `Button` supports the `primary`, `secondary`, `ghost` and `danger` variants, the `sm`, `md` and `lg` sizes, and an `as` prop to render another element or component (for example `a` or `RouterLink`). While loading, it keeps focus and blocks clicks.
 
+### Dialog
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import {
+  DialogRoot,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "miniml-ui";
+
+const open = ref(false);
+</script>
+
+<template>
+  <DialogRoot v-model:open="open">
+    <DialogTrigger>Edit profile</DialogTrigger>
+
+    <DialogContent>
+      <DialogTitle>Edit profile</DialogTitle>
+      <DialogDescription>Make changes to your profile.</DialogDescription>
+      <DialogClose>Close</DialogClose>
+    </DialogContent>
+  </DialogRoot>
+</template>
+```
+
+`Dialog` is built from parts that share state through `DialogRoot`, and is controlled with `v-model:open`. It uses the native `<dialog>` element opened with `showModal()`: the page behind becomes inert, focus moves into the dialog and returns to the trigger on close, and Escape or a click outside closes it. Add `alert` to `DialogRoot` for confirmations: the dialog gets `role="alertdialog"` and a click outside no longer closes it. `DialogTrigger` and `DialogClose` accept the `Button` props, such as `variant`.
+
 ## Getting started
 
 Requires Node 18+ and pnpm.
@@ -47,7 +81,7 @@ pnpm install
 pnpm dev
 ```
 
-The playground runs at [http://localhost:3000](http://localhost:3000).
+The playground runs at [http://localhost:3000](http://localhost:3000). It shows one component at a time: pick one in the navigation, or open it directly by its hash, for example [http://localhost:3000/#dialog](http://localhost:3000/#dialog). Each demo lives in its own file in `apps/playground/src/demos/`.
 
 ## Repo structure
 

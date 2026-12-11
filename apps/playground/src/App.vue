@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { ref, watchEffect } from "vue";
-import { Button, type ButtonProps } from "miniml-ui";
+import { onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
+import { Button } from "miniml-ui";
+import ButtonDemo from "./demos/ButtonDemo.vue";
+import DialogDemo from "./demos/DialogDemo.vue";
+import logo from "./assets/miniml-ui.svg";
 
 type Theme = "system" | "light" | "dark";
 
@@ -13,28 +16,45 @@ watchEffect(() => {
   else root.dataset.theme = theme.value;
 });
 
-const variants: NonNullable<ButtonProps["variant"]>[] = [
-  "primary",
-  "secondary",
-  "ghost",
-  "danger",
-];
-const sizes: NonNullable<ButtonProps["size"]>[] = ["sm", "md", "lg"];
+// One demo per component. The URL hash picks which one is shown,
+// e.g. http://localhost:3000/#dialog
+const demos = {
+  button: { label: "Button", component: ButtonDemo },
+  dialog: { label: "Dialog", component: DialogDemo },
+};
 
-const saving = ref(false);
+type DemoName = keyof typeof demos;
 
-function save() {
-  saving.value = true;
-  setTimeout(() => (saving.value = false), 2000);
+const names = Object.keys(demos) as DemoName[];
+
+function isDemo(name: string): name is DemoName {
+  return name in demos;
 }
 
-const clicks = ref(0);
+function readHash(): DemoName {
+  const name = location.hash.slice(1);
+  return isDemo(name) ? name : "button";
+}
+
+const current = ref<DemoName>(readHash());
+
+function onHashChange() {
+  current.value = readHash();
+}
+
+// hashchange fires on link clicks and on back/forward
+onMounted(() => window.addEventListener("hashchange", onHashChange));
+onBeforeUnmount(() => window.removeEventListener("hashchange", onHashChange));
 </script>
 
 <template>
   <main class="playground">
     <header class="header">
-      <h1>miniml-ui playground</h1>
+      <div class="brand">
+        <!-- Decorative: the heading next to it names the page -->
+        <img :src="logo" alt="" class="logo" />
+        <h1>miniml-ui playground</h1>
+      </div>
 
       <div class="theme" role="group" aria-label="Theme">
         <Button
@@ -50,71 +70,18 @@ const clicks = ref(0);
       </div>
     </header>
 
-    <section>
-      <h2>Variants</h2>
-      <div class="row">
-        <Button v-for="v in variants" :key="v" :variant="v" @click="clicks++">
-          {{ v }}
-        </Button>
-      </div>
-      <p class="note">Clicks: {{ clicks }}</p>
-    </section>
+    <nav class="nav" aria-label="Components">
+      <a
+        v-for="name in names"
+        :key="name"
+        :href="`#${name}`"
+        :aria-current="name === current ? 'page' : undefined"
+      >
+        {{ demos[name].label }}
+      </a>
+    </nav>
 
-    <section>
-      <h2>Sizes</h2>
-      <div v-for="v in variants" :key="v" class="row">
-        <Button v-for="s in sizes" :key="s" :variant="v" :size="s">
-          {{ v }} {{ s }}
-        </Button>
-      </div>
-    </section>
-
-    <section>
-      <h2>Loading</h2>
-      <div class="row">
-        <Button
-          variant="primary"
-          :loading="saving"
-          loading-label="Saving changes"
-          @click="save"
-        >
-          Save changes
-        </Button>
-        <Button loading>Always loading</Button>
-        <Button variant="danger" loading>Deleting</Button>
-      </div>
-      <p class="note">
-        Click "Save changes": it keeps focus and ignores clicks for 2 seconds.
-      </p>
-    </section>
-
-    <section>
-      <h2>Disabled</h2>
-      <div class="row">
-        <Button v-for="v in variants" :key="v" :variant="v" disabled>
-          {{ v }}
-        </Button>
-      </div>
-    </section>
-
-    <section>
-      <h2>As a link</h2>
-      <div class="row">
-        <Button as="a" href="https://www.nordtheme.com/" target="_blank">
-          Nord docs
-        </Button>
-        <Button as="a" href="https://www.nordtheme.com/" disabled>
-          Disabled link
-        </Button>
-      </div>
-    </section>
-
-    <section>
-      <h2>Narrow width</h2>
-      <div class="narrow">
-        <Button variant="primary">A long label that has to wrap onto lines</Button>
-      </div>
-    </section>
+    <component :is="demos[current].component" />
   </main>
 </template>
 
@@ -133,21 +100,21 @@ const clicks = ref(0);
   gap: var(--mm-space-3);
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mm-space-3);
+}
+
+.logo {
+  display: block;
+  height: 2rem;
+  width: auto;
+}
+
 h1 {
   font-size: 1.25rem;
   margin: 0;
-}
-
-h2 {
-  font-size: var(--mm-font-size-md);
-  color: var(--mm-text-muted);
-  font-weight: var(--mm-font-weight-medium);
-  margin: var(--mm-space-5) 0 var(--mm-space-3);
-}
-
-section {
-  border-top: var(--mm-border-width) solid var(--mm-border);
-  margin-top: var(--mm-space-5);
 }
 
 .theme {
@@ -155,7 +122,55 @@ section {
   gap: var(--mm-space-1);
 }
 
-.row {
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mm-space-1);
+  margin-top: var(--mm-space-4);
+}
+
+.nav a {
+  padding: var(--mm-space-1) var(--mm-space-3);
+  border-radius: var(--mm-radius-sm);
+  color: var(--mm-text-muted);
+  font-size: var(--mm-font-size-md);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--mm-text);
+}
+
+.nav a[aria-current="page"] {
+  background-color: var(--mm-surface);
+  color: var(--mm-text);
+}
+
+.nav a:focus-visible {
+  outline: var(--mm-focus-ring-width) solid var(--mm-focus-ring);
+  outline-offset: var(--mm-focus-ring-offset);
+}
+</style>
+
+<!--
+  Shared layout for the demos in ./demos. Class names only: a bare h2
+  selector here would also hit DialogTitle, whose styles use :where()
+  and so have zero specificity.
+-->
+<style>
+.demo-section {
+  border-top: var(--mm-border-width) solid var(--mm-border);
+  margin-top: var(--mm-space-5);
+}
+
+.demo-heading {
+  font-size: var(--mm-font-size-md);
+  color: var(--mm-text-muted);
+  font-weight: var(--mm-font-weight-medium);
+  margin: var(--mm-space-5) 0 var(--mm-space-3);
+}
+
+.demo-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -163,15 +178,8 @@ section {
   margin-bottom: var(--mm-space-3);
 }
 
-.note {
+.demo-note {
   font-size: var(--mm-font-size-sm);
   color: var(--mm-text-muted);
-}
-
-.narrow {
-  width: 10rem;
-  padding: var(--mm-space-3);
-  border: var(--mm-border-width) dashed var(--mm-border);
-  border-radius: var(--mm-radius-md);
 }
 </style>
