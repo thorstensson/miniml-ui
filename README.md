@@ -7,7 +7,7 @@ A minimal, zero-dependency Vue 3 component library built on the [Nord](https://w
 ## Philosophy
 
 - **Tokens first.** Components derive their styles from a small set of foundational Nord tokens rather than dozens of independent variables per component.
-- **Composition.** Accessible, unstyled primitives sit alongside polished default components, so you get ready-made UI and the freedom to build your own.
+- **Compound components.** Components with several parts, such as `Dialog`, are split into parts you arrange in your own markup: `DialogRoot`, `DialogTrigger`, `DialogContent` and so on. The Root owns the state and shares it with its parts through `provide`/`inject`, so the parts connect wherever they sit, with no prop drilling.
 - **Shared motion.** Every component uses the same timing and easing: short, subtle opacity and transform transitions, with reduced-motion support built in.
 - **Progressive complexity.** A simple API for simple cases; more control only when you need it.
 - **The 100% Details Rule.** Every component ships with keyboard interaction, focus-visible states, screen-reader labels, relevant states (loading, disabled, error…), narrow-width behavior and reduced-motion support.
@@ -74,7 +74,7 @@ const open = ref(false);
 
 ## Getting started
 
-Requires Node 18+ and pnpm.
+Requires Node 22+ and pnpm.
 
 ```sh
 pnpm install
@@ -83,12 +83,15 @@ pnpm dev
 
 The playground runs at [http://localhost:3000](http://localhost:3000). It shows one component at a time: pick one in the navigation, or open it directly by its hash, for example [http://localhost:3000/#dialog](http://localhost:3000/#dialog). Each demo lives in its own file in `apps/playground/src/demos/`.
 
+The docs site runs at [http://localhost:3001](http://localhost:3001): one page per component family, with live examples and API tables generated from the components' JSDoc.
+
 ## Repo structure
 
 | Path                         | Package                     | Purpose                                      |
 | ---------------------------- | --------------------------- | -------------------------------------------- |
 | `packages/ui`                | `miniml-ui`                 | The component library: components and tokens |
 | `apps/playground`            | `playground`                | Vite + Vue app for trying components locally |
+| `apps/docs`                  | `docs`                      | VitePress docs site, API tables from JSDoc   |
 | `packages/eslint-config`     | `@miniml/eslint-config`     | Shared ESLint config (Vue + Prettier)        |
 | `packages/typescript-config` | `@miniml/typescript-config` | Shared `tsconfig.json` bases                 |
 
@@ -100,12 +103,28 @@ Run from the repo root:
 
 | Command            | What it does                                  |
 | ------------------ | --------------------------------------------- |
-| `pnpm dev`         | Starts the playground                         |
+| `pnpm dev`         | Starts the playground and the docs site       |
 | `pnpm lint`        | Lints all packages                            |
 | `pnpm check-types` | Type-checks all packages with `vue-tsc`       |
 | `pnpm format`      | Formats `.ts`, `.tsx`, `.vue` and `.md` files |
 
 To run a task for one package, use a filter, for example `pnpm exec turbo dev --filter=playground`.
+
+## Documenting components
+
+The docs site reads each component's JSDoc with [vue-component-meta](https://github.com/vuejs/language-tools/tree/master/packages/component-meta), so the comments in the code are the API reference. Write them in these forms; other forms are not picked up:
+
+| What                  | Where the JSDoc goes                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Component description | Above `export default {}` in a plain `<script lang="ts">` block next to `<script setup>` |
+| Props                 | On each member of the props interface; set defaults in the `defineProps` destructure     |
+| `v-model`             | Above `defineModel`                                                                      |
+| Slots                 | On each slot in `defineSlots`                                                            |
+| Events                | Not extracted: describe them by hand on the docs page                                    |
+
+Defaults come from the code, so there is no need for `@default` tags.
+
+To add a component to the docs, list it in `apps/docs/components/meta.data.ts`, give its family a page in `apps/docs/components/` with `<PropsTable component="Name" />` for the API tables, and add the page to the sidebar in `apps/docs/.vitepress/config.ts`. Put live demos inside a `vp-raw` wrapper so VitePress's own styles don't reach them.
 
 ## Roadmap
 

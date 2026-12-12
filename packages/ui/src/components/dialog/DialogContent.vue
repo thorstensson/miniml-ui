@@ -1,8 +1,24 @@
+<script lang="ts">
+/**
+ * The dialog panel. Renders a native `<dialog>` opened with
+ * `showModal()`: it sits above the page, the page behind becomes inert,
+ * and focus moves into the dialog and returns to the trigger on close.
+ * Escape closes it. A click outside closes it too, unless DialogRoot
+ * has `alert`, in browsers that support the `closedby` attribute.
+ */
+export default {};
+</script>
+
 <script setup lang="ts">
 import { onMounted, useTemplateRef, watch } from "vue";
 import { useDialogContext } from "./context";
 
 defineOptions({ name: "MinimlDialogContent" });
+
+defineSlots<{
+  /** The dialog's content: title, description, body and actions. */
+  default(): unknown;
+}>();
 
 const dialog = useDialogContext("DialogContent");
 const el = useTemplateRef<HTMLDialogElement>("dialog-el");
@@ -50,6 +66,9 @@ function onClose() {
  */
 :where(.mm-dialog) {
   box-sizing: border-box;
+  /* The UA centres a modal dialog with margin: auto. Set it here too, so
+     a global reset such as Tailwind's Preflight (margin: 0) can't undo it */
+  margin: auto;
   width: min(32rem, 100% - 2 * var(--mm-space-4));
   max-height: calc(100dvh - 2 * var(--mm-space-4));
   padding: var(--mm-space-5);

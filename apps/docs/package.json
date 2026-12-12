@@ -1,0 +1,25 @@
+{
+  "name": "docs",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev --port 3001",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 3001",
+    "check-types": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "miniml-ui": "workspace:*",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@miniml/typescript-config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "postcss": "^8.5.35",
+    "typescript": "5.9.2",
+    "vitepress": "2.0.0-alpha.21",
+    "vue-component-meta": "3.4.1",
+    "vue-tsc": "^3.3.13"
+  }
+}

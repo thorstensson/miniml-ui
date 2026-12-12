@@ -1,18 +1,50 @@
+<script lang="ts">
+/**
+ * A button with four variants and three sizes. While loading, it keeps
+ * focus, shows a spinner and ignores clicks. Use `as` to render it as a
+ * link or router link with the same look.
+ */
+export default {};
+</script>
+
 <script setup lang="ts">
 import { computed, type Component } from "vue";
 
 export interface ButtonProps {
-  /** Visual style. */
+  /**
+   * Visual style: `primary` for the main action, `secondary` for most
+   * actions, `ghost` for low-emphasis actions, `danger` for destructive
+   * ones.
+   */
   variant?: "primary" | "secondary" | "ghost" | "danger";
+  /**
+   * Sets padding, font size and minimum height. Long labels wrap
+   * instead of overflowing.
+   */
   size?: "sm" | "md" | "lg";
-  /** Native button type. Ignored when rendering another element. */
+  /** Native button type. Ignored when `as` renders another element. */
   type?: "button" | "submit" | "reset";
+  /**
+   * Disables the button and removes it from the tab order. On a native
+   * button this sets `disabled`; on any other element it sets
+   * `aria-disabled` and `tabindex="-1"`.
+   */
   disabled?: boolean;
-  /** Shows a spinner, keeps focus and blocks clicks. */
+  /**
+   * Shows a spinner and ignores clicks, but keeps focus: it uses
+   * `aria-disabled` and `aria-busy` instead of `disabled`, so keyboard
+   * users don't lose their place.
+   */
   loading?: boolean;
-  /** Accessible name while loading. */
+  /**
+   * Text screen readers announce while loading, because the visible
+   * label is hidden.
+   */
   loadingLabel?: string;
-  /** Element or component to render, e.g. "a" or RouterLink. */
+  /**
+   * Element or component to render, such as `"a"` or `RouterLink`.
+   * Attributes such as `href` and `to` pass through to it.
+   */
   as?: string | Component;
 }
 
@@ -29,6 +61,14 @@ const {
 } = defineProps<ButtonProps>();
 
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
+
+defineSlots<{
+  /**
+   * The button's label. While loading it is hidden but keeps its width,
+   * so the button doesn't change size.
+   */
+  default(): unknown;
+}>();
 
 const isNativeButton = computed(() => as === "button");
 const isInert = computed(() => disabled || loading);

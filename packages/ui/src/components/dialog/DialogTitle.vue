@@ -1,15 +1,32 @@
+<script lang="ts">
+/**
+ * The dialog's heading. While it is mounted, it names the dialog for
+ * screen readers through `aria-labelledby`, so every dialog should
+ * have one.
+ */
+export default {};
+</script>
+
 <script setup lang="ts">
 import { onMounted, onUnmounted } from "vue";
 import { useDialogContext } from "./context";
 
 export interface DialogTitleProps {
-  /** Heading element to render. */
+  /**
+   * Heading element to render. Change the level to fit the heading
+   * outline of the page around the dialog.
+   */
   as?: string;
 }
 
 defineOptions({ name: "MinimlDialogTitle" });
 
 const { as = "h2" } = defineProps<DialogTitleProps>();
+
+defineSlots<{
+  /** The title text. */
+  default(): unknown;
+}>();
 
 const dialog = useDialogContext("DialogTitle");
 

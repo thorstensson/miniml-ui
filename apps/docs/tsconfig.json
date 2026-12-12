@@ -1,0 +1,9 @@
+{
+  "extends": "@miniml/typescript-config/vue-library.json",
+  "include": [
+    ".vitepress/**/*.ts",
+    ".vitepress/**/*.vue",
+    "components/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".vitepress/cache", ".vitepress/dist"]
+}

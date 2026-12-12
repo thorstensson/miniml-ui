@@ -1,0 +1,19 @@
+import { defineConfig } from "vitepress";
+
+export default defineConfig({
+  title: "miniml-ui",
+  description:
+    "A minimal, zero-dependency Vue 3 component library built on the Nord palette.",
+  themeConfig: {
+    nav: [{ text: "Components", link: "/components/button" }],
+    sidebar: [
+      {
+        text: "Components",
+        items: [
+          { text: "Button", link: "/components/button" },
+          { text: "Dialog", link: "/components/dialog" },
+        ],
+      },
+    ],
+  },
+});
