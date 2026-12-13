@@ -10,13 +10,17 @@ const ui = fileURLToPath(new URL("../../../packages/ui/", import.meta.url));
 
 /** Components shown in the docs: name -> file in packages/ui/src/components. */
 const components: Record<string, string> = {
-  Button: "MinimlButton.vue",
+  Button: "button/MinimlButton.vue",
   DialogRoot: "dialog/DialogRoot.vue",
   DialogTrigger: "dialog/DialogTrigger.vue",
   DialogContent: "dialog/DialogContent.vue",
   DialogTitle: "dialog/DialogTitle.vue",
   DialogDescription: "dialog/DialogDescription.vue",
   DialogClose: "dialog/DialogClose.vue",
+  TabsRoot: "tabs/TabsRoot.vue",
+  TabsList: "tabs/TabsList.vue",
+  TabsTrigger: "tabs/TabsTrigger.vue",
+  TabsContent: "tabs/TabsContent.vue",
 };
 
 export interface PropDoc {

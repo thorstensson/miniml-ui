@@ -7,7 +7,7 @@ export default {};
 </script>
 
 <script setup lang="ts">
-import MinimlButton from "../MinimlButton.vue";
+import MinimlButton from "../button/MinimlButton.vue";
 import { useDialogContext } from "./context";
 
 defineOptions({ name: "MinimlDialogTrigger" });

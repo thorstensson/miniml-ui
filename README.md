@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button` and `Dialog` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog` and `Tabs` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -71,6 +71,31 @@ const open = ref(false);
 ```
 
 `Dialog` is built from parts that share state through `DialogRoot`, and is controlled with `v-model:open`. It uses the native `<dialog>` element opened with `showModal()`: the page behind becomes inert, focus moves into the dialog and returns to the trigger on close, and Escape or a click outside closes it. Add `alert` to `DialogRoot` for confirmations: the dialog gets `role="alertdialog"` and a click outside no longer closes it. `DialogTrigger` and `DialogClose` accept the `Button` props, such as `variant`.
+
+### Tabs
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { TabsRoot, TabsList, TabsTrigger, TabsContent } from "miniml-ui";
+
+const tab = ref("profile");
+</script>
+
+<template>
+  <TabsRoot v-model="tab">
+    <TabsList aria-label="Account settings">
+      <TabsTrigger value="profile">Profile</TabsTrigger>
+      <TabsTrigger value="password">Password</TabsTrigger>
+    </TabsList>
+
+    <TabsContent value="profile">Your name and photo.</TabsContent>
+    <TabsContent value="password">Change your password.</TabsContent>
+  </TabsRoot>
+</template>
+```
+
+`Tabs` is built from parts that share state through `TabsRoot`, and is controlled with `v-model`, which holds the `value` of the selected tab. It follows the WAI-ARIA tabs pattern: arrow keys move between the tabs, Home and End jump to the first and last, and only the selected tab is in the page's tab order. A tab is selected as soon as it gets focus; set `activation="manual"` to select with Enter or Space instead. `orientation="vertical"` switches the arrow keys to Up and Down. Panels of unselected tabs stay mounted but hidden.
 
 ## Getting started
 

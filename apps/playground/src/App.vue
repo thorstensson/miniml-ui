@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watchEffect } from "vue";
 import { Button } from "miniml-ui";
 import ButtonDemo from "./demos/ButtonDemo.vue";
 import DialogDemo from "./demos/DialogDemo.vue";
+import TabsDemo from "./demos/TabsDemo.vue";
 import logo from "./assets/miniml-ui.svg";
 
 type Theme = "system" | "light" | "dark";
@@ -21,6 +22,7 @@ watchEffect(() => {
 const demos = {
   button: { label: "Button", component: ButtonDemo },
   dialog: { label: "Dialog", component: DialogDemo },
+  tabs: { label: "Tabs", component: TabsDemo },
 };
 
 type DemoName = keyof typeof demos;
