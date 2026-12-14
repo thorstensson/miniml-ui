@@ -4,6 +4,7 @@ import { Button } from "miniml-ui";
 import ButtonDemo from "./demos/ButtonDemo.vue";
 import DialogDemo from "./demos/DialogDemo.vue";
 import TabsDemo from "./demos/TabsDemo.vue";
+import NavbarDemo from "./demos/NavbarDemo.vue";
 import logo from "./assets/miniml-ui.svg";
 
 type Theme = "system" | "light" | "dark";
@@ -23,6 +24,7 @@ const demos = {
   button: { label: "Button", component: ButtonDemo },
   dialog: { label: "Dialog", component: DialogDemo },
   tabs: { label: "Tabs", component: TabsDemo },
+  navbar: { label: "Navbar", component: NavbarDemo },
 };
 
 type DemoName = keyof typeof demos;

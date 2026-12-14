@@ -13,6 +13,7 @@ export default defineConfig({
           { text: "Button", link: "/components/button" },
           { text: "Dialog", link: "/components/dialog" },
           { text: "Tabs", link: "/components/tabs" },
+          { text: "Navbar", link: "/components/navbar" },
         ],
       },
     ],

@@ -73,6 +73,14 @@
   --mm-focus-ring-width: 2px;
   --mm-focus-ring-offset: 2px;
 
+  /* Layers. Raise or lower if the navbar's panel should sit above or
+     below your own positioned content */
+  --mm-z-navbar: 10;
+  /* A layer floating over the page. Faint on dark backgrounds, so
+     floating panels also get a border */
+  --mm-shadow-overlay: 0 8px 16px
+    color-mix(in oklab, var(--nord0) 20%, transparent);
+
   /* Motion */
   --mm-duration-fast: 100ms; /* hover, press */
   --mm-duration-base: 160ms; /* focus, small reveals */

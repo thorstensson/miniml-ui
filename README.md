@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog` and `Tabs` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs` and `Navbar` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -96,6 +96,36 @@ const tab = ref("profile");
 ```
 
 `Tabs` is built from parts that share state through `TabsRoot`, and is controlled with `v-model`, which holds the `value` of the selected tab. It follows the WAI-ARIA tabs pattern: arrow keys move between the tabs, Home and End jump to the first and last, and only the selected tab is in the page's tab order. A tab is selected as soon as it gets focus; set `activation="manual"` to select with Enter or Space instead. `orientation="vertical"` switches the arrow keys to Up and Down. Panels of unselected tabs stay mounted but hidden.
+
+### Navbar
+
+```vue
+<script setup lang="ts">
+import {
+  NavbarRoot,
+  NavbarBrand,
+  NavbarToggle,
+  NavbarList,
+  NavbarLink,
+} from "miniml-ui";
+</script>
+
+<template>
+  <NavbarRoot aria-label="Main">
+    <NavbarBrand>
+      <a href="/">miniml-ui</a>
+    </NavbarBrand>
+    <NavbarToggle />
+    <NavbarList>
+      <NavbarLink href="/" aria-current="page">Home</NavbarLink>
+      <NavbarLink href="/components">Components</NavbarLink>
+      <NavbarLink href="/about">About</NavbarLink>
+    </NavbarList>
+  </NavbarRoot>
+</template>
+```
+
+`Navbar` is built from parts that share state through `NavbarRoot`, which renders a `<nav>`. The links sit in a row next to the brand and collapse behind a menu button when the window is narrower than the `breakpoint`: `sm` 40rem (640px), `md` 48rem (768px) or `lg` 64rem (1024px, the default), with pixels at the browser's default 16px font size. The menu button is a disclosure button with `aria-expanded`, and the links are a plain list moved through with Tab. Escape, a click outside, focus leaving the navbar or following a link closes the open panel. Mark the current page with `aria-current="page"`. `NavbarLink` takes an `as` prop, for example `RouterLink`, and `v-model:open` is optional.
 
 ## Getting started
 

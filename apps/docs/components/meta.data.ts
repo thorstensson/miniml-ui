@@ -21,6 +21,11 @@ const components: Record<string, string> = {
   TabsList: "tabs/TabsList.vue",
   TabsTrigger: "tabs/TabsTrigger.vue",
   TabsContent: "tabs/TabsContent.vue",
+  NavbarRoot: "navbar/NavbarRoot.vue",
+  NavbarBrand: "navbar/NavbarBrand.vue",
+  NavbarToggle: "navbar/NavbarToggle.vue",
+  NavbarList: "navbar/NavbarList.vue",
+  NavbarLink: "navbar/NavbarLink.vue",
 };
 
 export interface PropDoc {

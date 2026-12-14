@@ -20,3 +20,12 @@ export { default as TabsContent } from "./components/tabs/TabsContent.vue";
 export type { TabsRootProps } from "./components/tabs/TabsRoot.vue";
 export type { TabsTriggerProps } from "./components/tabs/TabsTrigger.vue";
 export type { TabsContentProps } from "./components/tabs/TabsContent.vue";
+
+export { default as NavbarRoot } from "./components/navbar/NavbarRoot.vue";
+export { default as NavbarBrand } from "./components/navbar/NavbarBrand.vue";
+export { default as NavbarToggle } from "./components/navbar/NavbarToggle.vue";
+export { default as NavbarList } from "./components/navbar/NavbarList.vue";
+export { default as NavbarLink } from "./components/navbar/NavbarLink.vue";
+export type { NavbarRootProps } from "./components/navbar/NavbarRoot.vue";
+export type { NavbarToggleProps } from "./components/navbar/NavbarToggle.vue";
+export type { NavbarLinkProps } from "./components/navbar/NavbarLink.vue";

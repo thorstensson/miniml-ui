@@ -38,6 +38,7 @@ const selected = computed(() => tabs.value.value === value);
     role="tabpanel"
     class="mm-tabs__content"
     :aria-labelledby="tabs.triggerId(value)"
+    Ah
     tabindex="0"
     :hidden="!selected"
   >
