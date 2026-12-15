@@ -3,7 +3,8 @@
   "include": [
     ".vitepress/**/*.ts",
     ".vitepress/**/*.vue",
-    "components/**/*.ts"
+    "components/**/*.ts",
+    "components/**/*.vue"
   ],
   "exclude": ["node_modules", ".vitepress/cache", ".vitepress/dist"]
 }

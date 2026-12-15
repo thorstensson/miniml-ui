@@ -8,8 +8,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles/index.css",
-    "./components/*": "./src/components/*.vue"
+    "./styles.css": "./src/styles/index.css"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

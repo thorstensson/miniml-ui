@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import {
-  NavbarRoot,
-  NavbarBrand,
-  NavbarToggle,
-  NavbarList,
-  NavbarLink,
-} from "miniml-ui";
 import { data } from "./meta.data";
+import NavbarExample from "./demos/navbar/NavbarExample.vue";
+import NavbarBreakpoint from "./demos/navbar/NavbarBreakpoint.vue";
+import NavbarOpenState from "./demos/navbar/NavbarOpenState.vue";
+import NavbarPanelAlign from "./demos/navbar/NavbarPanelAlign.vue";
 
-// The links don't navigate here: a click only marks the link as the
-// current page
-const pages = ["Home", "Components", "Guides", "About"];
-const current = ref("Home");
-const currentOpen = ref("Home");
-const currentStart = ref("Home");
-const open = ref(false);
+// The demo links point at real paths, as on a real site. VitePress leaves
+// links inside .vp-raw to the browser, so this stops a click from leaving
+// the docs page. The navbar still closes its panel on a link click.
+function stayOnPage(event: MouseEvent) {
+  if (event.target instanceof Element && event.target.closest("a")) {
+    event.preventDefault();
+  }
+}
 </script>
 
 # Navbar
@@ -24,53 +21,11 @@ A site navigation bar, built from parts that share state through `NavbarRoot`. T
 
 ## Example
 
-<div :class="$style.demo" class="vp-raw">
-  <NavbarRoot aria-label="Main">
-    <NavbarBrand>
-      <a href="#" :class="$style.brand" @click.prevent>miniml-ui</a>
-    </NavbarBrand>
-    <NavbarToggle />
-    <NavbarList>
-      <NavbarLink
-        v-for="page in pages"
-        :key="page"
-        href="#"
-        :aria-current="page === current ? 'page' : undefined"
-        @click.prevent="current = page"
-      >
-        {{ page }}
-      </NavbarLink>
-    </NavbarList>
-  </NavbarRoot>
-  <p :class="$style.content">Page content below the navbar.</p>
+<div :class="$style.demo" class="vp-raw" @click="stayOnPage">
+  <NavbarExample />
 </div>
 
-```vue
-<script setup lang="ts">
-import {
-  NavbarRoot,
-  NavbarBrand,
-  NavbarToggle,
-  NavbarList,
-  NavbarLink,
-} from "miniml-ui";
-</script>
-
-<template>
-  <NavbarRoot aria-label="Main">
-    <NavbarBrand>
-      <a href="/">miniml-ui</a>
-    </NavbarBrand>
-    <NavbarToggle />
-    <NavbarList>
-      <NavbarLink href="/" aria-current="page">Home</NavbarLink>
-      <NavbarLink href="/components">Components</NavbarLink>
-      <NavbarLink href="/guides">Guides</NavbarLink>
-      <NavbarLink href="/about">About</NavbarLink>
-    </NavbarList>
-  </NavbarRoot>
-</template>
-```
+<<< ./demos/navbar/NavbarExample.vue
 
 Make the window narrower than 64rem (1024px) to see the links collapse behind the menu button.
 
@@ -86,86 +41,33 @@ The links collapse when the window is narrower than the breakpoint, a [media que
 
 Pixel values at the browser's default font size of 16px. In a media query, rem follows the browser's font setting, not your page's `html` font size.
 
-Pick the preset at which your links no longer fit next to the brand:
+Pick the preset at which your links no longer fit next to the brand. This navbar uses `sm`: it keeps the row until the window is narrower than 40rem (640px). Narrow the window to compare it with the example above, which collapses below 64rem (1024px).
 
-```vue
-<NavbarRoot breakpoint="md" aria-label="Main">
-  <!-- parts as above -->
-</NavbarRoot>
-```
+<div :class="$style.demo" class="vp-raw" @click="stayOnPage">
+  <NavbarBreakpoint />
+</div>
+
+<<< ./demos/navbar/NavbarBreakpoint.vue
 
 ## Open state
 
 `v-model:open` is optional: without it, the navbar keeps the state itself. Bind it when your page needs the state, for example to dim the content while the panel is open, or to close the panel from your own code.
 
-<div :class="$style.demo" class="vp-raw">
-  <NavbarRoot v-model:open="open" aria-label="With open state">
-    <NavbarBrand>
-      <a href="#" :class="$style.brand" @click.prevent>miniml-ui</a>
-    </NavbarBrand>
-    <NavbarToggle />
-    <NavbarList>
-      <NavbarLink
-        v-for="page in pages"
-        :key="page"
-        href="#"
-        :aria-current="page === currentOpen ? 'page' : undefined"
-        @click.prevent="currentOpen = page"
-      >
-        {{ page }}
-      </NavbarLink>
-    </NavbarList>
-  </NavbarRoot>
-  <p :class="[$style.content, open && $style.dimmed]">
-    open: {{ open }}. This content dims while the panel is open.
-  </p>
+<div :class="$style.demo" class="vp-raw" @click="stayOnPage">
+  <NavbarOpenState />
 </div>
 
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const open = ref(false);
-</script>
-
-<template>
-  <NavbarRoot v-model:open="open" aria-label="Main">
-    <!-- parts as above -->
-  </NavbarRoot>
-  <main :class="{ dimmed: open }">...</main>
-</template>
-```
+<<< ./demos/navbar/NavbarOpenState.vue
 
 ## Panel alignment
 
 In the collapsed panel, the link text lines up under the menu button by default (`panelAlign="end"`). With `panelAlign="start"` it lines up under the brand. The row is not affected.
 
-<div :class="$style.demo" class="vp-raw">
-  <NavbarRoot panel-align="start" aria-label="Panel aligned to start">
-    <NavbarBrand>
-      <a href="#" :class="$style.brand" @click.prevent>miniml-ui</a>
-    </NavbarBrand>
-    <NavbarToggle />
-    <NavbarList>
-      <NavbarLink
-        v-for="page in pages"
-        :key="page"
-        href="#"
-        :aria-current="page === currentStart ? 'page' : undefined"
-        @click.prevent="currentStart = page"
-      >
-        {{ page }}
-      </NavbarLink>
-    </NavbarList>
-  </NavbarRoot>
-  <p :class="$style.content">Page content below the navbar.</p>
+<div :class="$style.demo" class="vp-raw" @click="stayOnPage">
+  <NavbarPanelAlign />
 </div>
 
-```vue
-<NavbarRoot panel-align="start" aria-label="Main">
-  <!-- parts as above -->
-</NavbarRoot>
-```
+<<< ./demos/navbar/NavbarPanelAlign.vue
 
 ## Current page and router links
 
@@ -267,23 +169,5 @@ If the panel should sit above or below your own positioned content, change `--mm
    the content and the code below as it would on a real page. */
 .demo {
   border: 1px solid var(--vp-c-divider);
-}
-
-.brand {
-  color: inherit;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.content {
-  margin: 0;
-  padding: 1.5rem 1rem;
-  color: var(--vp-c-text-2);
-  font-size: 0.875rem;
-  transition: opacity 160ms;
-}
-
-.dimmed {
-  opacity: 0.4;
 }
 </style>

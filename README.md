@@ -181,8 +181,25 @@ Defaults come from the code, so there is no need for `@default` tags.
 
 To add a component to the docs, list it in `apps/docs/components/meta.data.ts`, give its family a page in `apps/docs/components/` with `<PropsTable component="Name" />` for the API tables, and add the page to the sidebar in `apps/docs/.vitepress/config.ts`. Put live demos inside a `vp-raw` wrapper so VitePress's own styles don't reach them.
 
+Write each demo once, as its own file in `apps/docs/components/demos/<component>/`. The page imports the file to show the demo, and prints the same file as code with VitePress's [code snippet import](https://vitepress.dev/guide/markdown#import-code-snippets) (`<<<`), so the code always matches the demo:
+
+```md
+<script setup lang="ts">
+import ButtonSizes from "./demos/button/ButtonSizes.vue";
+</script>
+
+## Sizes
+
+<div :class="$style.demo" class="vp-raw">
+  <ButtonSizes />
+</div>
+
+<<< ./demos/button/ButtonSizes.vue
+```
+
+Write a demo file the way an app would, because readers copy it: use the `--mm-` tokens rather than VitePress's `--vp-` variables. Anything only the docs page needs, such as stopping the Navbar demo links from leaving the page, goes on the page's wrapper, not in the demo file. `pnpm check-types` checks the demo files along with the rest of the docs.
+
 ## Roadmap
 
 - More components, built to the same standard as `Button`
-- A shared, self-written roving-focus composable for menus and lists
 - [Floating UI](https://floating-ui.com/) for popup positioning in Select, Menu and Tooltip, the one planned dependency

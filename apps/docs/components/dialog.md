@@ -1,24 +1,7 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import {
-  Button,
-  DialogRoot,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "miniml-ui";
 import { data } from "./meta.data";
-
-const editOpen = ref(false);
-const deleteOpen = ref(false);
-const deleted = ref(0);
-
-function confirmDelete() {
-  deleted.value++;
-  deleteOpen.value = false;
-}
+import DialogExample from "./demos/dialog/DialogExample.vue";
+import DialogAlert from "./demos/dialog/DialogAlert.vue";
 </script>
 
 # Dialog
@@ -28,83 +11,20 @@ A modal dialog built from parts that share state through `DialogRoot`. It uses t
 ## Example
 
 <div :class="$style.demo" class="vp-raw">
-  <DialogRoot v-model:open="editOpen">
-    <DialogTrigger>Edit profile</DialogTrigger>
-    <DialogContent>
-      <DialogTitle class="ignore-header">Edit profile</DialogTitle>
-      <DialogDescription>
-        Escape or a click outside closes this dialog.
-      </DialogDescription>
-      <div :class="$style.actions">
-        <DialogClose variant="ghost">Cancel</DialogClose>
-        <DialogClose variant="primary">Save</DialogClose>
-      </div>
-    </DialogContent>
-  </DialogRoot>
+  <DialogExample />
 </div>
 
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-import {
-  DialogRoot,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from "miniml-ui";
-
-const open = ref(false);
-</script>
-
-<template>
-  <DialogRoot v-model:open="open">
-    <DialogTrigger>Edit profile</DialogTrigger>
-    <DialogContent>
-      <DialogTitle>Edit profile</DialogTitle>
-      <DialogDescription>
-        Escape or a click outside closes this dialog.
-      </DialogDescription>
-      <DialogClose variant="ghost">Cancel</DialogClose>
-      <DialogClose variant="primary">Save</DialogClose>
-    </DialogContent>
-  </DialogRoot>
-</template>
-```
+<<< ./demos/dialog/DialogExample.vue
 
 ## Alert dialog
 
 Add `alert` to `DialogRoot` for confirmations. The dialog gets `role="alertdialog"`, and a click outside no longer closes it, so a stray click can't dismiss the question. Escape still closes it.
 
 <div :class="$style.demo" class="vp-raw">
-  <DialogRoot v-model:open="deleteOpen" alert>
-    <DialogTrigger variant="danger">Delete project</DialogTrigger>
-    <DialogContent>
-      <DialogTitle class="ignore-header">Delete this project?</DialogTitle>
-      <DialogDescription>
-        This action cannot be undone.
-      </DialogDescription>
-      <div :class="$style.actions">
-        <DialogClose variant="ghost">Cancel</DialogClose>
-        <Button variant="danger" @click="confirmDelete">Delete</Button>
-      </div>
-    </DialogContent>
-  </DialogRoot>
-  <span :class="$style.note">Deleted: {{ deleted }}</span>
+  <DialogAlert />
 </div>
 
-```vue
-<DialogRoot v-model:open="open" alert>
-  <DialogTrigger variant="danger">Delete project</DialogTrigger>
-  <DialogContent>
-    <DialogTitle>Delete this project?</DialogTitle>
-    <DialogDescription>This action cannot be undone.</DialogDescription>
-    <DialogClose variant="ghost">Cancel</DialogClose>
-    <Button variant="danger" @click="confirmDelete">Delete</Button>
-  </DialogContent>
-</DialogRoot>
-```
+<<< ./demos/dialog/DialogAlert.vue
 
 The Delete button is a plain `Button`: it runs your action, then closes the dialog by setting `open` to `false`.
 
@@ -172,17 +92,5 @@ Accepts the [Button props](./button#api).
   padding: 1.5rem;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.note {
-  font-size: 0.875rem;
-  color: var(--vp-c-text-2);
 }
 </style>
