@@ -29,3 +29,10 @@ export { default as NavbarLink } from "./components/navbar/NavbarLink.vue";
 export type { NavbarRootProps } from "./components/navbar/NavbarRoot.vue";
 export type { NavbarToggleProps } from "./components/navbar/NavbarToggle.vue";
 export type { NavbarLinkProps } from "./components/navbar/NavbarLink.vue";
+
+export { default as AccordionRoot } from "./components/accordion/AccordionRoot.vue";
+export { default as AccordionItem } from "./components/accordion/AccordionItem.vue";
+export { default as AccordionTrigger } from "./components/accordion/AccordionTrigger.vue";
+export { default as AccordionContent } from "./components/accordion/AccordionContent.vue";
+export type { AccordionRootProps } from "./components/accordion/AccordionRoot.vue";
+export type { AccordionItemProps } from "./components/accordion/AccordionItem.vue";

@@ -5,6 +5,7 @@ import ButtonDemo from "./demos/ButtonDemo.vue";
 import DialogDemo from "./demos/DialogDemo.vue";
 import TabsDemo from "./demos/TabsDemo.vue";
 import NavbarDemo from "./demos/NavbarDemo.vue";
+import AccordionDemo from "./demos/AccordionDemo.vue";
 import logo from "./assets/miniml-ui.svg";
 
 type Theme = "system" | "light" | "dark";
@@ -25,6 +26,7 @@ const demos = {
   dialog: { label: "Dialog", component: DialogDemo },
   tabs: { label: "Tabs", component: TabsDemo },
   navbar: { label: "Navbar", component: NavbarDemo },
+  accordion: { label: "Accordion", component: AccordionDemo },
 };
 
 type DemoName = keyof typeof demos;
