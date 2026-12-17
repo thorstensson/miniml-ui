@@ -37,5 +37,6 @@ yarn-error.log*
 .DS_Store
 *.pem
 
-# Claude Code: local hooks and settings
+# Claude Code: local hooks, settings and project rules
 .claude/
+CLAUDE.local.md

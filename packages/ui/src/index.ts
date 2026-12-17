@@ -36,3 +36,8 @@ export { default as AccordionTrigger } from "./components/accordion/AccordionTri
 export { default as AccordionContent } from "./components/accordion/AccordionContent.vue";
 export type { AccordionRootProps } from "./components/accordion/AccordionRoot.vue";
 export type { AccordionItemProps } from "./components/accordion/AccordionItem.vue";
+
+export { default as Checkbox } from "./components/checkbox/Checkbox.vue";
+export { default as CheckboxGroup } from "./components/checkbox/CheckboxGroup.vue";
+export type { CheckboxProps } from "./components/checkbox/Checkbox.vue";
+export type { CheckboxGroupProps } from "./components/checkbox/CheckboxGroup.vue";

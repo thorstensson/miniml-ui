@@ -100,6 +100,8 @@
   --mm-text: var(--nord6);
   --mm-text-muted: var(--nord4);
   --mm-focus-ring: var(--nord8);
+  /* Checkbox tick and checked border: 6.13:1 on nord0 */
+  --mm-checkbox-mark: var(--nord14);
 }
 
 /* Light theme: follows the OS unless the app forces dark */
@@ -113,6 +115,8 @@
     --mm-text: var(--nord0);
     --mm-text-muted: var(--nord3);
     --mm-focus-ring: var(--nord10);
+    /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
+    --mm-checkbox-mark: #3d8b4a;
   }
 }
 
@@ -126,6 +130,8 @@
   --mm-text: var(--nord0);
   --mm-text-muted: var(--nord3);
   --mm-focus-ring: var(--nord10);
+  /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
+  --mm-checkbox-mark: #3d8b4a;
 }
 
 /* Reduced motion: keep fades, remove movement */
