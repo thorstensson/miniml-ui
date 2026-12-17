@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs` and `Navbar` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar` and `Accordion` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -126,6 +126,38 @@ import {
 ```
 
 `Navbar` is built from parts that share state through `NavbarRoot`, which renders a `<nav>`. The links sit in a row next to the brand and collapse behind a menu button when the window is narrower than the `breakpoint`: `sm` 40rem (640px), `md` 48rem (768px) or `lg` 64rem (1024px, the default), with pixels at the browser's default 16px font size. The menu button is a disclosure button with `aria-expanded`, and the links are a plain list moved through with Tab. Escape, a click outside, focus leaving the navbar or following a link closes the open panel. Mark the current page with `aria-current="page"`. `NavbarLink` takes an `as` prop, for example `RouterLink`, and `v-model:open` is optional.
+
+### Accordion
+
+```vue
+<script setup lang="ts">
+import {
+  AccordionRoot,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "miniml-ui";
+</script>
+
+<template>
+  <AccordionRoot>
+    <AccordionItem value="shipping">
+      <AccordionTrigger>Shipping</AccordionTrigger>
+      <AccordionContent>Orders ship within two working days.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="returns">
+      <AccordionTrigger>Returns</AccordionTrigger>
+      <AccordionContent>Return anything within 30 days.</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="warranty">
+      <AccordionTrigger>Warranty</AccordionTrigger>
+      <AccordionContent>Two years on every product.</AccordionContent>
+    </AccordionItem>
+  </AccordionRoot>
+</template>
+```
+
+`Accordion` is built from parts that share state through `AccordionRoot`. It follows the WAI-ARIA accordion pattern: each `AccordionTrigger` is a button inside a heading (`h3` by default, set with `headingLevel`), and each panel is a `role="region"` named by its button. Opening an item closes the open one; add `multiple` to let several stay open. `v-model` is optional and holds the `value`s of the open items as an array. Closed panels stay mounted but hidden.
 
 ## Getting started
 

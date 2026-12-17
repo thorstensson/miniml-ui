@@ -16,7 +16,10 @@ export interface AccordionItemProps {
    * the open items.
    */
   value: string;
-  /** Stops the item from opening or closing. */
+  /**
+   * Stops the item from being opened or closed from its own heading.
+   * Its open state still follows AccordionRoot's `v-model`.
+   */
   disabled?: boolean;
 }
 

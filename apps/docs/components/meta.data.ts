@@ -26,6 +26,10 @@ const components: Record<string, string> = {
   NavbarToggle: "navbar/NavbarToggle.vue",
   NavbarList: "navbar/NavbarList.vue",
   NavbarLink: "navbar/NavbarLink.vue",
+  AccordionRoot: "accordion/AccordionRoot.vue",
+  AccordionItem: "accordion/AccordionItem.vue",
+  AccordionTrigger: "accordion/AccordionTrigger.vue",
+  AccordionContent: "accordion/AccordionContent.vue",
 };
 
 export interface PropDoc {

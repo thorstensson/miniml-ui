@@ -14,6 +14,7 @@ export default defineConfig({
           { text: "Dialog", link: "/components/dialog" },
           { text: "Tabs", link: "/components/tabs" },
           { text: "Navbar", link: "/components/navbar" },
+          { text: "Accordion", link: "/components/accordion" },
         ],
       },
     ],
