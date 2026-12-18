@@ -30,6 +30,8 @@ const components: Record<string, string> = {
   AccordionItem: "accordion/AccordionItem.vue",
   AccordionTrigger: "accordion/AccordionTrigger.vue",
   AccordionContent: "accordion/AccordionContent.vue",
+  Checkbox: "checkbox/Checkbox.vue",
+  CheckboxGroup: "checkbox/CheckboxGroup.vue",
 };
 
 export interface PropDoc {

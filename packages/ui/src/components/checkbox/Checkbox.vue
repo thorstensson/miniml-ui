@@ -177,8 +177,8 @@ function onChange(event: Event) {
 
 /*
  * The check: two borders of a small box, the right one the stem and
- * the bottom one the kick, turned 40deg. Borders keep a visible colour
- * in forced colours, where background colours are replaced.
+ * the bottom one the kick, turned 40deg. In forced colours, border
+ * colours are replaced with a system colour (MDN, forced-colors).
  */
 :where(.mm-checkbox__input)::before {
   content: "";

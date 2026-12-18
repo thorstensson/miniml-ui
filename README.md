@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar` and `Accordion` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion` and `Checkbox` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -158,6 +158,36 @@ import {
 ```
 
 `Accordion` is built from parts that share state through `AccordionRoot`. It follows the WAI-ARIA accordion pattern: each `AccordionTrigger` is a button inside a heading (`h3` by default, set with `headingLevel`), and each panel is a `role="region"` named by its button. Opening an item closes the open one; add `multiple` to let several stay open. `v-model` is optional and holds the `value`s of the open items as an array. Closed panels stay mounted but hidden.
+
+### Checkbox
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Checkbox, CheckboxGroup } from "miniml-ui";
+
+const newsletter = ref(false);
+const notify = ref<string[]>(["email"]);
+</script>
+
+<template>
+  <Checkbox v-model="newsletter">Send me the newsletter.</Checkbox>
+
+  <CheckboxGroup
+    v-model="notify"
+    legend="Notifications"
+    name="notify"
+    :all-values="['email', 'sms', 'push']"
+  >
+    <Checkbox parent>All notifications</Checkbox>
+    <Checkbox value="email">Email</Checkbox>
+    <Checkbox value="sms">SMS</Checkbox>
+    <Checkbox value="push">Push</Checkbox>
+  </CheckboxGroup>
+</template>
+```
+
+`Checkbox` is a native `<input type="checkbox">` inside a `<label>` with its text, so Tab and Space work as in any form. On its own, `v-model` is an optional boolean. `CheckboxGroup` renders a `<fieldset>` with its `legend`; its optional `v-model` holds the `value`s of the checked checkboxes as an array, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` is checked, unchecked or mixed from the group's `allValues`, checks or unchecks the enabled ones, and submits no value. `disabled` works on a checkbox or on the whole group.
 
 ## Getting started
 
