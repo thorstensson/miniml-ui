@@ -1,0 +1,34 @@
+/*
+ * Geist for the docs' own text, self-hosted. The library's components
+ * keep their own font (--mm-font-sans). Variable fonts: one file covers
+ * every weight from 100 to 900. Licence: ./fonts/OFL.txt
+ */
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/Geist-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/Geist-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --vp-font-family-base:
+    Geist, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Nav bar logo, the same size as in the playground (VitePress: 1.5rem) */
+  --vp-nav-logo-height: 1rem;
+}
+
+/* Body text on docs pages: 16px at the usual browser default, and it
+   still follows the reader's own font-size setting */
+.vp-doc {
+  font-size: 1rem;
+}

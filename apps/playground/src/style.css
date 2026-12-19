@@ -1,12 +1,39 @@
+/*
+ * Geist for the playground's own text, self-hosted. The library's
+ * components keep their own font (--mm-font-sans). Variable fonts: one
+ * file covers every weight from 100 to 900. Licence: ./assets/fonts/OFL.txt
+ */
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist-Italic-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 html {
   background-color: var(--mm-bg);
   color: var(--mm-text);
-  font-family: var(--mm-font-sans);
+  font-family:
+    Geist, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Body text: 16px at the usual browser default, and it still follows
+   the reader's own font-size setting */
 body {
   margin: 0;
+  font-size: 1rem;
 }

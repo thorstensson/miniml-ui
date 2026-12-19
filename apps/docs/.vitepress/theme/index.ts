@@ -1,7 +1,9 @@
 import { watch } from "vue";
 import { inBrowser, useData, type Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
+// Without Inter: the docs use Geist (./fonts.css)
+import DefaultTheme from "vitepress/theme-without-fonts";
 import "miniml-ui/styles.css";
+import "./fonts.css";
 import PropsTable from "./PropsTable.vue";
 
 export default {

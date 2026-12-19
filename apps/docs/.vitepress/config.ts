@@ -5,6 +5,9 @@ export default defineConfig({
   description:
     "A minimal, zero-dependency Vue 3 component library built on the Nord palette.",
   themeConfig: {
+    // From apps/docs/public/. A plain path gets alt="": the site title next
+    // to it names the link
+    logo: "/miniml-ui.svg",
     nav: [{ text: "Components", link: "/components/button" }],
     sidebar: [
       {

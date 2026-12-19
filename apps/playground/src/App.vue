@@ -118,7 +118,7 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", onHashChange));
 
 .logo {
   display: block;
-  height: 2rem;
+  height: 1rem;
   width: auto;
 }
 
