@@ -102,6 +102,8 @@
   --mm-focus-ring: var(--nord8);
   /* Checkbox tick and checked border: 6.13:1 on nord0 */
   --mm-checkbox-mark: var(--nord14);
+  /* Switch track when on, with a nord0 thumb: 6.13:1 */
+  --mm-switch-on: var(--nord14);
 }
 
 /* Light theme: follows the OS unless the app forces dark */
@@ -117,6 +119,8 @@
     --mm-focus-ring: var(--nord10);
     /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
     --mm-checkbox-mark: #3d8b4a;
+    /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
+    --mm-switch-on: #3d8b4a;
   }
 }
 
@@ -132,6 +136,8 @@
   --mm-focus-ring: var(--nord10);
   /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
   --mm-checkbox-mark: #3d8b4a;
+  /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
+  --mm-switch-on: #3d8b4a;
 }
 
 /* Reduced motion: keep fades, remove movement */

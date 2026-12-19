@@ -16,6 +16,7 @@ export default defineConfig({
           { text: "Navbar", link: "/components/navbar" },
           { text: "Accordion", link: "/components/accordion" },
           { text: "Checkbox", link: "/components/checkbox" },
+          { text: "Switch", link: "/components/switch" },
         ],
       },
     ],

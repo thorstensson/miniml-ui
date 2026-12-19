@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion` and `Checkbox` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox` and `Switch` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -188,6 +188,23 @@ const notify = ref<string[]>(["email"]);
 ```
 
 `Checkbox` is a native `<input type="checkbox">` inside a `<label>` with its text, so Tab and Space work as in any form. On its own, `v-model` is an optional boolean. `CheckboxGroup` renders a `<fieldset>` with its `legend`; its optional `v-model` holds the `value`s of the checked checkboxes as an array, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` is checked, unchecked or mixed from the group's `allValues`, checks or unchecks the enabled ones, and submits no value. `disabled` works on a checkbox or on the whole group.
+
+### Switch
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Switch } from "miniml-ui";
+
+const wifi = ref(true);
+</script>
+
+<template>
+  <Switch v-model="wifi" name="wifi">Wi-Fi</Switch>
+</template>
+```
+
+`Switch` is a native `<input type="checkbox">` with `role="switch"` inside a `<label>` with its text, so screen readers announce it as on or off, and Tab and Space work as in any form. `v-model` is an optional boolean. With a `name`, a switch that is on submits its `value`, or `on` without one. There is no group component: put related switches in a `<fieldset>` with a `<legend>`.
 
 ## Getting started
 

@@ -41,3 +41,6 @@ export { default as Checkbox } from "./components/checkbox/Checkbox.vue";
 export { default as CheckboxGroup } from "./components/checkbox/CheckboxGroup.vue";
 export type { CheckboxProps } from "./components/checkbox/Checkbox.vue";
 export type { CheckboxGroupProps } from "./components/checkbox/CheckboxGroup.vue";
+
+export { default as Switch } from "./components/switch/Switch.vue";
+export type { SwitchProps } from "./components/switch/Switch.vue";
