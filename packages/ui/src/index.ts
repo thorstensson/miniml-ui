@@ -44,3 +44,11 @@ export type { CheckboxGroupProps } from "./components/checkbox/CheckboxGroup.vue
 
 export { default as Switch } from "./components/switch/Switch.vue";
 export type { SwitchProps } from "./components/switch/Switch.vue";
+
+export { default as FieldRoot } from "./components/field/FieldRoot.vue";
+export { default as FieldLabel } from "./components/field/FieldLabel.vue";
+export { default as FieldControl } from "./components/field/FieldControl.vue";
+export { default as FieldDescription } from "./components/field/FieldDescription.vue";
+export { default as FieldError } from "./components/field/FieldError.vue";
+export type { FieldRootProps } from "./components/field/FieldRoot.vue";
+export type { FieldControlProps } from "./components/field/FieldControl.vue";

@@ -8,6 +8,7 @@ import NavbarDemo from "./demos/NavbarDemo.vue";
 import AccordionDemo from "./demos/AccordionDemo.vue";
 import CheckboxDemo from "./demos/CheckboxDemo.vue";
 import SwitchDemo from "./demos/SwitchDemo.vue";
+import FieldDemo from "./demos/FieldDemo.vue";
 import logo from "./assets/miniml-ui.svg";
 
 type Theme = "system" | "light" | "dark";
@@ -31,6 +32,7 @@ const demos = {
   accordion: { label: "Accordion", component: AccordionDemo },
   checkbox: { label: "Checkbox", component: CheckboxDemo },
   switch: { label: "Switch", component: SwitchDemo },
+  field: { label: "Field", component: FieldDemo },
 };
 
 type DemoName = keyof typeof demos;
