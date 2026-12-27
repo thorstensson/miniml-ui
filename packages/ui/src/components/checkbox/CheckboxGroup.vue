@@ -42,7 +42,7 @@ const {
 } = defineProps<CheckboxGroupProps>();
 
 /**
- * The `value`s of the checked checkboxes. Optional: without `v-model`
+ * The values of the checked checkboxes. Optional: without `v-model`
  * the group keeps the state itself.
  */
 const model = defineModel<string[]>({ default: () => [] });

@@ -31,7 +31,7 @@ const { multiple = false, headingLevel = 3 } =
   defineProps<AccordionRootProps>();
 
 /**
- * The `value`s of the open items. Optional: without `v-model` the
+ * The values of the open items. Optional: without `v-model` the
  * accordion keeps the state itself. Bind it to read the state, or to
  * open and close items from your own code. Without `multiple` it holds
  * at most one value.

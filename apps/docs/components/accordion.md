@@ -22,7 +22,7 @@ Opening an item closes the one that was open. The open item closes when its head
 
 ## Multiple, with v-model
 
-With `multiple`, several items can be open at once. `v-model` holds the `value`s of the open items, always as an array, also without `multiple`. Bind it to read the state, or to open and close items from your own code, as the buttons here do.
+With `multiple`, several items can be open at once. `v-model` holds the values of the open items, always as an array, also without `multiple`. Bind it to read the state, or to open and close items from your own code, as the buttons here do.
 
 <div :class="$style.demo" class="vp-raw">
   <AccordionMultiple />

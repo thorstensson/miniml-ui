@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox` and `Switch` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox`, `Switch` and `Field` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -157,7 +157,7 @@ import {
 </template>
 ```
 
-`Accordion` is built from parts that share state through `AccordionRoot`. It follows the WAI-ARIA accordion pattern: each `AccordionTrigger` is a button inside a heading (`h3` by default, set with `headingLevel`), and each panel is a `role="region"` named by its button. Opening an item closes the open one; add `multiple` to let several stay open. `v-model` is optional and holds the `value`s of the open items as an array. Closed panels stay mounted but hidden.
+`Accordion` is built from parts that share state through `AccordionRoot`. It follows the WAI-ARIA accordion pattern: each `AccordionTrigger` is a button inside a heading (`h3` by default, set with `headingLevel`), and each panel is a `role="region"` named by its button. Opening an item closes the open one; add `multiple` to let several stay open. `v-model` is optional and holds the values of the open items as an array. Closed panels stay mounted but hidden.
 
 ### Checkbox
 
@@ -187,7 +187,7 @@ const notify = ref<string[]>(["email"]);
 </template>
 ```
 
-`Checkbox` is a native `<input type="checkbox">` inside a `<label>` with its text, so Tab and Space work as in any form. On its own, `v-model` is an optional boolean. `CheckboxGroup` renders a `<fieldset>` with its `legend`; its optional `v-model` holds the `value`s of the checked checkboxes as an array, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` is checked, unchecked or mixed from the group's `allValues`, checks or unchecks the enabled ones, and submits no value. `disabled` works on a checkbox or on the whole group.
+`Checkbox` is a native `<input type="checkbox">` inside a `<label>` with its text, so Tab and Space work as in any form. On its own, `v-model` is an optional boolean. `CheckboxGroup` renders a `<fieldset>` with its `legend`; its optional `v-model` holds the values of the checked checkboxes as an array, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` is checked, unchecked or mixed from the group's `allValues`, checks or unchecks the enabled ones, and submits no value. `disabled` works on a checkbox or on the whole group.
 
 ### Switch
 
@@ -205,6 +205,34 @@ const wifi = ref(true);
 ```
 
 `Switch` is a native `<input type="checkbox">` with `role="switch"` inside a `<label>` with its text, so screen readers announce it as on or off, and Tab and Space work as in any form. `v-model` is an optional boolean. With a `name`, a switch that is on submits its `value`, or `on` without one. There is no group component: put related switches in a `<fieldset>` with a `<legend>`.
+
+### Field
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import {
+  FieldRoot,
+  FieldLabel,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+} from "miniml-ui";
+
+const email = ref("");
+</script>
+
+<template>
+  <FieldRoot>
+    <FieldLabel>Email</FieldLabel>
+    <FieldControl v-model="email" name="email" type="email" required />
+    <FieldDescription>We only use it to send your receipt.</FieldDescription>
+    <FieldError />
+  </FieldRoot>
+</template>
+```
+
+`Field` is built from parts that share state through `FieldRoot`, which connects the label, description and error message to the control. `FieldControl` is a native `<input>`, or a `<textarea>` with `as="textarea"`, and attributes such as `type`, `name` and `required` go to it. `v-model` is an optional string. The browser's own checks run on submit: `FieldError` shows the browser's message in place of its bubble, and the first invalid field gets focus. To show your own message, such as one from a server, pass `error` to `FieldRoot`.
 
 ## Getting started
 

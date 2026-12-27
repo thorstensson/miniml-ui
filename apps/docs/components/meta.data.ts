@@ -33,6 +33,11 @@ const components: Record<string, string> = {
   Checkbox: "checkbox/Checkbox.vue",
   CheckboxGroup: "checkbox/CheckboxGroup.vue",
   Switch: "switch/Switch.vue",
+  FieldRoot: "field/FieldRoot.vue",
+  FieldLabel: "field/FieldLabel.vue",
+  FieldControl: "field/FieldControl.vue",
+  FieldDescription: "field/FieldDescription.vue",
+  FieldError: "field/FieldError.vue",
 };
 
 export interface PropDoc {

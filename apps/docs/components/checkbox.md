@@ -32,7 +32,7 @@ A disabled checkbox can't be changed, and Tab skips it.
 
 ## Group with a parent checkbox
 
-`CheckboxGroup` renders a `<fieldset>` with its `legend`. Its `v-model` holds the `value`s of the checked checkboxes, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` shows whether all, some or none of the group's `allValues` are checked.
+`CheckboxGroup` renders a `<fieldset>` with its `legend`. Its `v-model` holds the values of the checked checkboxes, and its `name` goes to every checkbox in it. A `Checkbox` with `parent` shows whether all, some or none of the group's `allValues` are checked.
 
 <div :class="$style.demo" class="vp-raw">
   <CheckboxParent />

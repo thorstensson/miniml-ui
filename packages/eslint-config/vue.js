@@ -26,5 +26,12 @@ export const config = [
       },
     },
   },
+  {
+    rules: {
+      // An optional prop without a default is undefined, which our
+      // components use to tell "not given" from an empty string
+      "vue/require-default-prop": "off",
+    },
+  },
   eslintConfigPrettier,
 ];
