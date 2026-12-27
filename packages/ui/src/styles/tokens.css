@@ -104,6 +104,8 @@
   --mm-checkbox-mark: var(--nord14);
   /* Switch track when on, with a nord0 thumb: 6.13:1 */
   --mm-switch-on: var(--nord14);
+  /* Radio dot and chosen border: 6.13:1 on nord0 */
+  --mm-radio-mark: var(--nord14);
 }
 
 /* Light theme: follows the OS unless the app forces dark */
@@ -121,6 +123,8 @@
     --mm-checkbox-mark: #3d8b4a;
     /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
     --mm-switch-on: #3d8b4a;
+    /* Same colour as the checkbox mark: 3.65:1 on nord6 */
+    --mm-radio-mark: #3d8b4a;
   }
 }
 
@@ -138,6 +142,8 @@
   --mm-checkbox-mark: #3d8b4a;
   /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
   --mm-switch-on: #3d8b4a;
+  /* Same colour as the checkbox mark: 3.65:1 on nord6 */
+  --mm-radio-mark: #3d8b4a;
 }
 
 /* Reduced motion: keep fades, remove movement */

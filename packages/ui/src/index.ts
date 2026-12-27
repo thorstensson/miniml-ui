@@ -45,6 +45,11 @@ export type { CheckboxGroupProps } from "./components/checkbox/CheckboxGroup.vue
 export { default as Switch } from "./components/switch/Switch.vue";
 export type { SwitchProps } from "./components/switch/Switch.vue";
 
+export { default as RadioGroup } from "./components/radio/RadioGroup.vue";
+export { default as Radio } from "./components/radio/Radio.vue";
+export type { RadioGroupProps } from "./components/radio/RadioGroup.vue";
+export type { RadioProps } from "./components/radio/Radio.vue";
+
 export { default as FieldRoot } from "./components/field/FieldRoot.vue";
 export { default as FieldLabel } from "./components/field/FieldLabel.vue";
 export { default as FieldControl } from "./components/field/FieldControl.vue";
