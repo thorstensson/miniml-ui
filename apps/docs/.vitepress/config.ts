@@ -21,6 +21,7 @@ export default defineConfig({
           { text: "Checkbox", link: "/components/checkbox" },
           { text: "Switch", link: "/components/switch" },
           { text: "Radio Group", link: "/components/radio-group" },
+          { text: "Select", link: "/components/select" },
           { text: "Field", link: "/components/field" },
         ],
       },

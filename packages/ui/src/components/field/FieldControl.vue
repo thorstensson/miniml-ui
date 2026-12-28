@@ -9,8 +9,9 @@ export default {};
 </script>
 
 <script setup lang="ts">
-import { computed, ref, useTemplateRef, watch } from "vue";
+import { useTemplateRef, watch } from "vue";
 import { useFieldContext } from "./context";
+import { useFieldControl } from "./useFieldControl";
 
 export interface FieldControlProps {
   /** Element to render: a one-line `input` or a multi-line `textarea`. */
@@ -30,46 +31,10 @@ const model = defineModel<string>({ default: "" });
 const field = useFieldContext("FieldControl");
 const el = useTemplateRef<HTMLInputElement | HTMLTextAreaElement>("control-el");
 
-// Set by the first submit that finds the control invalid. Until then no
-// message shows, so nobody sees an error before they have tried.
-const submitted = ref(false);
-
-const describedBy = computed(() => {
-  const ids: string[] = [];
-  if (field.hasDescription.value) {
-    ids.push(field.descriptionId);
-  }
-  if (field.hasError.value && field.message.value) {
-    ids.push(field.errorId);
-  }
-  return ids.length > 0 ? ids.join(" ") : undefined;
-});
-
-function recheck() {
-  if (submitted.value && el.value) {
-    field.setNativeMessage(el.value.validationMessage);
-  }
-}
-
-// The first control in the form that the browser would report
-function firstInvalid(form: HTMLFormElement) {
-  return Array.from(form.elements).find((element) => {
-    const control = element as HTMLInputElement;
-    return control.willValidate && !control.validity.valid;
-  });
-}
-
-function onInvalid(event: Event) {
-  const control = event.target as HTMLInputElement | HTMLTextAreaElement;
-  // Cancelling stops the browser's bubble. It also stops the browser
-  // from focusing this control, so the first invalid one focuses itself.
-  event.preventDefault();
-  submitted.value = true;
-  field.setNativeMessage(control.validationMessage);
-  if (control.form && firstInvalid(control.form) === control) {
-    control.focus();
-  }
-}
+const { describedBy, ariaInvalid, recheck, onInvalid } = useFieldControl(
+  field,
+  el,
+);
 
 function onInput(event: Event) {
   model.value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
@@ -88,7 +53,7 @@ watch(model, recheck, { flush: "post" });
     class="mm-field__control"
     :value="model"
     :aria-describedby="describedBy"
-    :aria-invalid="field.message.value ? 'true' : undefined"
+    :aria-invalid="ariaInvalid"
     @input="onInput"
     @invalid="onInvalid"
   />

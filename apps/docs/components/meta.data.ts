@@ -35,6 +35,8 @@ const components: Record<string, string> = {
   Switch: "switch/Switch.vue",
   RadioGroup: "radio/RadioGroup.vue",
   Radio: "radio/Radio.vue",
+  Select: "select/Select.vue",
+  SelectOption: "select/SelectOption.vue",
   FieldRoot: "field/FieldRoot.vue",
   FieldLabel: "field/FieldLabel.vue",
   FieldControl: "field/FieldControl.vue",

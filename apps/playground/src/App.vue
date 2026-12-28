@@ -9,6 +9,7 @@ import AccordionDemo from "./demos/AccordionDemo.vue";
 import CheckboxDemo from "./demos/CheckboxDemo.vue";
 import SwitchDemo from "./demos/SwitchDemo.vue";
 import RadioDemo from "./demos/RadioDemo.vue";
+import SelectDemo from "./demos/SelectDemo.vue";
 import FieldDemo from "./demos/FieldDemo.vue";
 import logo from "./assets/miniml-ui.svg";
 
@@ -34,6 +35,7 @@ const demos = {
   checkbox: { label: "Checkbox", component: CheckboxDemo },
   switch: { label: "Switch", component: SwitchDemo },
   radio: { label: "Radio Group", component: RadioDemo },
+  select: { label: "Select", component: SelectDemo },
   field: { label: "Field", component: FieldDemo },
 };
 

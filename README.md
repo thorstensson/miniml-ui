@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox`, `Switch`, `Radio Group` and `Field` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox`, `Switch`, `Radio Group`, `Select` and `Field` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -227,6 +227,33 @@ const delivery = ref<string>();
 
 `RadioGroup` renders a `<fieldset>` with `role="radiogroup"` and its `legend`. Each `Radio` is a native `<input type="radio">` inside a `<label>` with its text, so Tab, the arrow keys and Space work as in any form. `v-model` is optional and holds the `value` of the chosen radio, or `undefined` while nothing is chosen. A form submits the chosen `value` under the group's `name`; add `required` to make the browser ask for a choice. `disabled` works on a radio or on the whole group.
 
+### Select
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { FieldLabel, FieldRoot, Select, SelectOption } from "miniml-ui";
+
+const country = ref<string>();
+</script>
+
+<template>
+  <FieldRoot>
+    <FieldLabel>Country</FieldLabel>
+    <Select v-model="country" name="country" placeholder="Choose a country">
+      <SelectOption value="br">
+        <img src="/flags/br.svg" alt="" width="24" height="16" /> Brazil
+      </SelectOption>
+      <SelectOption value="se">
+        <img src="/flags/se.svg" alt="" width="24" height="16" /> Sweden
+      </SelectOption>
+    </Select>
+  </FieldRoot>
+</template>
+```
+
+`Select` is a native `<select>` and `SelectOption` a native `<option>`, so the keyboard, forms and `required` work as the browser does them. An option holds text, with an image or SVG beside it if you like. Browsers that support `appearance: base-select` (Chrome and Edge 135, Safari 27) show the styled list with the images; others, such as Firefox, show their own list with the text only. `v-model` is optional and holds the `value` of the chosen option, or `undefined` while nothing is chosen and the `placeholder` shows. Inside a `FieldRoot`, it gets the field's label, description and error message.
+
 ### Field
 
 ```vue
@@ -330,4 +357,4 @@ Write a demo file the way an app would, because readers copy it: use the `--mm-`
 ## Roadmap
 
 - More components, built to the same standard as `Button`
-- [Floating UI](https://floating-ui.com/) for popup positioning in Select, Menu and Tooltip, the one planned dependency
+- [Floating UI](https://floating-ui.com/) for popup positioning in Menu and Tooltip, the one planned dependency

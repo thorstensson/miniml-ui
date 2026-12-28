@@ -50,6 +50,11 @@ export { default as Radio } from "./components/radio/Radio.vue";
 export type { RadioGroupProps } from "./components/radio/RadioGroup.vue";
 export type { RadioProps } from "./components/radio/Radio.vue";
 
+export { default as Select } from "./components/select/Select.vue";
+export { default as SelectOption } from "./components/select/SelectOption.vue";
+export type { SelectProps } from "./components/select/Select.vue";
+export type { SelectOptionProps } from "./components/select/SelectOption.vue";
+
 export { default as FieldRoot } from "./components/field/FieldRoot.vue";
 export { default as FieldLabel } from "./components/field/FieldLabel.vue";
 export { default as FieldControl } from "./components/field/FieldControl.vue";
