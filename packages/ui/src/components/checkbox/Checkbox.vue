@@ -170,7 +170,7 @@ function onChange(event: Event) {
   border: var(--mm-border-width) solid var(--mm-text-muted);
   border-radius: var(--mm-radius-sm);
   background-color: var(--mm-bg);
-  color: var(--mm-checkbox-mark);
+  color: var(--mm-contrast-green);
   cursor: inherit;
   transition: border-color var(--mm-duration-fast) var(--mm-ease-out);
 }
@@ -199,7 +199,7 @@ function onChange(event: Event) {
 }
 
 :where(.mm-checkbox__input:checked, .mm-checkbox__input:indeterminate) {
-  border-color: var(--mm-checkbox-mark);
+  border-color: var(--mm-contrast-green);
 }
 
 :where(.mm-checkbox__input:checked)::before {

@@ -187,7 +187,7 @@ function onClick(event: MouseEvent) {
 }
 
 :where(.mm-button--danger) {
-  background-color: var(--mm-danger-solid);
+  background-color: var(--mm-danger-bg);
   color: var(--mm-on-danger);
 }
 
@@ -206,7 +206,7 @@ function onClick(event: MouseEvent) {
   }
 
   :where(.mm-button--danger:hover:not(:disabled, [aria-disabled="true"])) {
-    background-color: var(--mm-danger-solid-hover);
+    background-color: var(--mm-danger-bg-hover);
   }
 }
 

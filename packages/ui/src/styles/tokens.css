@@ -41,10 +41,12 @@
   --mm-accent: var(--nord8);
   --mm-on-accent: var(--nord0);
 
-  /* States. Danger is darkened so nord6 text on it reaches 4.96:1 */
+  /* States. --mm-danger is for borders. --mm-danger-bg goes behind text:
+     darkened so --mm-on-danger (nord6) on it reaches 4.96:1. Every shade
+     that isn't plain Nord is listed in DESIGN_GUIDE.md, "Custom shades" */
   --mm-danger: var(--nord11);
-  --mm-danger-solid: color-mix(in oklab, var(--nord11) 70%, var(--nord0));
-  --mm-danger-solid-hover: color-mix(in oklab, var(--nord11) 60%, var(--nord0));
+  --mm-danger-bg: color-mix(in oklab, var(--nord11) 70%, var(--nord0));
+  --mm-danger-bg-hover: color-mix(in oklab, var(--nord11) 60%, var(--nord0));
   --mm-on-danger: var(--nord6);
   --mm-warning: var(--nord13);
   --mm-success: var(--nord14);
@@ -100,12 +102,9 @@
   --mm-text: var(--nord6);
   --mm-text-muted: var(--nord4);
   --mm-focus-ring: var(--nord8);
-  /* Checkbox tick and checked border: 6.13:1 on nord0 */
-  --mm-checkbox-mark: var(--nord14);
-  /* Switch track when on, with a nord0 thumb: 6.13:1 */
-  --mm-switch-on: var(--nord14);
-  /* Radio dot and chosen border: 6.13:1 on nord0 */
-  --mm-radio-mark: var(--nord14);
+  /* The one green with enough contrast against --mm-bg, for any component
+     that needs it: Checkbox, Switch and Radio. 6.13:1 on nord0 */
+  --mm-contrast-green: var(--nord14);
 }
 
 /* Light theme: follows the OS unless the app forces dark */
@@ -120,11 +119,7 @@
     --mm-text-muted: var(--nord3);
     --mm-focus-ring: var(--nord10);
     /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
-    --mm-checkbox-mark: #3d8b4a;
-    /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
-    --mm-switch-on: #3d8b4a;
-    /* Same colour as the checkbox mark: 3.65:1 on nord6 */
-    --mm-radio-mark: #3d8b4a;
+    --mm-contrast-green: #3d8b4a;
   }
 }
 
@@ -139,11 +134,7 @@
   --mm-text-muted: var(--nord3);
   --mm-focus-ring: var(--nord10);
   /* Outside Nord: the Nord greens fail or turn grey here. 3.65:1 on nord6 */
-  --mm-checkbox-mark: #3d8b4a;
-  /* Same colour as the checkbox mark, with a nord6 thumb: 3.65:1 */
-  --mm-switch-on: #3d8b4a;
-  /* Same colour as the checkbox mark: 3.65:1 on nord6 */
-  --mm-radio-mark: #3d8b4a;
+  --mm-contrast-green: #3d8b4a;
 }
 
 /* Reduced motion: keep fades, remove movement */

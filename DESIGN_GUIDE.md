@@ -70,6 +70,21 @@ Five colors inspired by the aurora borealis, mainly for states. They are used th
 | `nord14` | `#a3be8c` | Success           | Success states, additions; strings in code              |
 | `nord15` | `#b48ead` | Uncommon          | Rare; uncommon functionality; numbers in code           |
 
+### Custom shades
+
+Every color in the library that is not plain Nord. **Check this list before making a new shade**, and use one of these when it does the job. A new shade gets a row here.
+
+| Shade                                       | Color                                                                                  | Use it for                                                                     | Why not plain Nord                                                                                       | Used by                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `--mm-contrast-green`                       | Dark theme: plain `nord14`. Light theme: `#3d8b4a`, from outside Nord                  | A mark or fill that has to stand out from the page: a tick, a dot, an on state | In the light theme, `nord14` on `nord6` is only 1.77:1. `#3d8b4a` reaches 3.65:1                         | Checkbox, Switch, Radio |
+| `--mm-danger-bg`                            | 70% `nord11`, 30% `nord0` (about `#92555e`)                                            | A red background behind text, with `--mm-on-danger` (`nord6`) as the text      | On plain `nord11`, `nord6` text is 3.55:1 and `nord0` text 3.06:1. Text needs 4.5:1; this reaches 4.96:1 | Button (`danger`)       |
+| `--mm-danger-bg-hover`                      | 60% `nord11`, 40% `nord0` (about `#83505a`)                                            | The same background while hovered                                              | One step darker to mark the hover; the text reaches 5.56:1                                               | Button (`danger`)       |
+| No variable, written in `MinimlButton.vue`  | 85% `nord8`, 15% text color: about `#98c7d5` in the dark theme, `#7aa9b9` in the light | The accent background while hovered                                            | A small step away from `nord8` to mark the hover                                                         | Button (`primary`)      |
+| `--mm-shadow-overlay`                       | `nord0` at 20% opacity                                                                 | The shadow of a panel that floats over the page                                | A shadow has to let the page show through                                                                | Navbar                  |
+| No variable, written in `DialogContent.vue` | The page background, `nord0` or `nord6`, at 75% opacity                                | Dimming the page behind a modal                                                | The page has to stay faintly visible                                                                     | Dialog                  |
+
+For a red border with no text on it, use `--mm-danger`: it is plain `nord11`, as on an invalid Field.
+
 ---
 
 ## Composition

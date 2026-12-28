@@ -2,7 +2,7 @@
 
 A minimal, zero-dependency Vue 3 component library built on the [Nord](https://www.nordtheme.com/) palette.
 
-> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox`, `Switch` and `Field` are shipped; more components will follow.
+> **Status:** major version zero (0.y.z). The API can change at any time. `Button`, `Dialog`, `Tabs`, `Navbar`, `Accordion`, `Checkbox`, `Switch`, `Radio Group` and `Field` are shipped; more components will follow.
 
 ## Philosophy
 
@@ -205,6 +205,27 @@ const wifi = ref(true);
 ```
 
 `Switch` is a native `<input type="checkbox">` with `role="switch"` inside a `<label>` with its text, so screen readers announce it as on or off, and Tab and Space work as in any form. `v-model` is an optional boolean. With a `name`, a switch that is on submits its `value`, or `on` without one. There is no group component: put related switches in a `<fieldset>` with a `<legend>`.
+
+### Radio Group
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { Radio, RadioGroup } from "miniml-ui";
+
+const delivery = ref<string>();
+</script>
+
+<template>
+  <RadioGroup v-model="delivery" legend="Delivery" name="delivery">
+    <Radio value="standard">Standard</Radio>
+    <Radio value="express">Express</Radio>
+    <Radio value="pickup">Pick up in store</Radio>
+  </RadioGroup>
+</template>
+```
+
+`RadioGroup` renders a `<fieldset>` with `role="radiogroup"` and its `legend`. Each `Radio` is a native `<input type="radio">` inside a `<label>` with its text, so Tab, the arrow keys and Space work as in any form. `v-model` is optional and holds the `value` of the chosen radio, or `undefined` while nothing is chosen. A form submits the chosen `value` under the group's `name`; add `required` to make the browser ask for a choice. `disabled` works on a radio or on the whole group.
 
 ### Field
 

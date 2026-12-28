@@ -119,8 +119,8 @@ function onChange(event: Event) {
 }
 
 :where(.mm-switch__input:checked) {
-  border-color: var(--mm-switch-on);
-  background-color: var(--mm-switch-on);
+  border-color: var(--mm-contrast-green);
+  background-color: var(--mm-contrast-green);
 }
 
 :where(.mm-switch__input:checked)::before {

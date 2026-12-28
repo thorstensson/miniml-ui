@@ -33,6 +33,8 @@ const components: Record<string, string> = {
   Checkbox: "checkbox/Checkbox.vue",
   CheckboxGroup: "checkbox/CheckboxGroup.vue",
   Switch: "switch/Switch.vue",
+  RadioGroup: "radio/RadioGroup.vue",
+  Radio: "radio/Radio.vue",
   FieldRoot: "field/FieldRoot.vue",
   FieldLabel: "field/FieldLabel.vue",
   FieldControl: "field/FieldControl.vue",

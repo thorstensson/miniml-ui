@@ -90,7 +90,7 @@ const isDisabled = computed(() => disabled || group.disabled.value);
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background-color: var(--mm-radio-mark);
+  background-color: var(--mm-contrast-green);
   opacity: 0;
   transition: opacity var(--mm-duration-fast) var(--mm-ease-out);
 }
@@ -102,7 +102,7 @@ const isDisabled = computed(() => disabled || group.disabled.value);
 }
 
 :where(.mm-radio__input:checked) {
-  border-color: var(--mm-radio-mark);
+  border-color: var(--mm-contrast-green);
 }
 
 :where(.mm-radio__input:checked)::before {
